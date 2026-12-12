@@ -55,9 +55,10 @@ header h2{font-size:clamp(20px,3.2vw,28px);font-weight:700;margin-top:4px;color:
 .together b{display:block;font-family:Fraunces,serif;font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums}
 .together small{font-size:12px;color:var(--lila2)}
 .tlabel{font-size:14px;color:var(--lila2);margin-top:12px;font-weight:700}
-nav.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:10px 4px;margin:10px -4px 18px;scrollbar-width:none;background:linear-gradient(#25052ff2,#25052fcc 80%,transparent)}
+nav.tabs{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 8px;margin:10px calc(50% - 50vw) 18px;scrollbar-width:none;background:linear-gradient(#25052ff2,#25052fcc 80%,transparent)}
 nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:800;background:#ffffff14;border:1px solid #ffffff2a;white-space:nowrap}
+nav.tabs a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:800;background:#ffffff14;border:1px solid #ffffff2a;white-space:nowrap}
+@media (max-width:600px){nav.tabs{gap:4px;padding:8px 6px}nav.tabs a{min-height:36px;padding:0 9px;font-size:13px}}
 nav.tabs a[aria-current=page]{background:linear-gradient(90deg,var(--hot),#c04bff);border-color:transparent}
 .sec{display:none}.sec.on{display:block;animation:fade .4s}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
@@ -288,7 +289,7 @@ dialog.anniv .coupon{color:var(--dk);margin-top:16px}
  </header>
 
  <nav class="tabs" id="tabs" aria-label="Secciones">
-  <a href="#calendario">🎁 Calendario</a><a href="#historia">📖 Nuestra historia</a><a href="#fotos">📸 Fotos</a><a href="#videos">🎬 Videos</a><a href="#musica">🎵 Música</a><a href="#juegos">🎮 Juegos</a><a href="#razones">💌 Te amo porque…</a>
+  <a href="#calendario">🎁 Calendario</a><a href="#historia">📖 Historia</a><a href="#fotos">📸 Fotos</a><a href="#videos">🎬 Videos</a><a href="#musica">🎵 Música</a><a href="#juegos">🎮 Juegos</a><a href="#razones">💌 Te amo porque…</a>
  </nav>
 
  <section class="sec" id="s-calendario">
@@ -828,8 +829,7 @@ $('#rbtn').onclick=()=>{const i=rOrder[rI%REASONS.length];rI++;$('#rnum').textCo
 const SECS=['calendario','historia','fotos','videos','musica','juegos','razones'];
 function route(){const h=location.hash.slice(1),s=SECS.includes(h)?h:'calendario';
  SECS.forEach(n=>$('#s-'+n).classList.toggle('on',n===s));$$('#tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+s?'page':'false'));
- const a=$(`#tabs a[href="#${s}"]`);a&&a.scrollIntoView({block:'nearest',inline:'center'});
- gameOn(s==='juegos'?curGame:null);
+  gameOn(s==='juegos'?curGame:null);
  if(s==='fotos')requestAnimationFrame(()=>goSlide(cIdx))}
 addEventListener('hashchange',route);
 
