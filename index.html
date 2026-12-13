@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- version 2026-12-13d -->
+<!-- version 2026-12-13e -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calendario de Adviento de Hellen</title>
@@ -587,7 +587,7 @@ if(location.hash==='#reiniciar'){['adv-opened','adv-used','adv-in'].forEach(stor
 const preview=ss.get('adv-prev')==='1';
 const unlockAt=d=>Date.UTC(YEAR,11,d,5,0,0);
 const isOpen=d=>preview||Date.now()>=unlockAt(d);
-const DATA_VER='reinicio-2026-12-12';if(store.get('adv-ver','')!==DATA_VER){store.del('adv-opened');store.del('adv-used');store.set('adv-ver',DATA_VER)}
+const DATA_VER='reinicio-2026-12-13';if(store.get('adv-ver','')!==DATA_VER){['adv-opened','adv-used','adv-r8','adv-r9','adv-r13','adv-fav','adv-carta','adv-rec2','adv-w9','adv-v10'].forEach(k=>store.del(k));store.set('adv-ver',DATA_VER)}
 let opened=preview?[]:store.get('adv-opened',[]),used=preview?[]:store.get('adv-used',[]);
 const save=()=>{if(!preview){store.set('adv-opened',opened);store.set('adv-used',used)}};
 
