@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- version 2026-12-13b -->
+<!-- version 2026-12-13c -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calendario de Adviento de Hellen</title>
@@ -527,7 +527,7 @@ const R13_ = [['🎬','Vale por una película con canchita',333,'Peli + canchita
 const ORDER = [7,19,2,14,23,11,4,17,9,25,1,13,21,6,16,3,24,10,18,8,12,22,5,15,20];
 const DAYS = {
  1:{t:'carta',title:'Empieza la cuenta regresiva',text:'Mi Hellen (con doble L, como debe ser), mi chinchín bonita:\nDurante 25 días vas a abrir una sorpresa cada medianoche. Y además arriba tienes nuestra historia, fotos, canciones y juegos. Todo es tuyo.\n— Andy'},
- 2:{t:'foto',title:'Nuestra primera cita',img:F('primera-cita'),cap:'La primera foto que te tomé',text:'Esa carita, ese postre y yo nervioso del otro lado de la mesa. Ahí empezó todo.'},
+ 2:{t:'foto',title:'Nuestra primera cita',img:F('primera-cita'),cap:'La primera foto que te tomé',text:'Esa carita, ese postre y yo nervioso del otro lado de la mesa. Ahí empezó todo.',ask:'Ahora te toca a ti: ¿qué recuerdas de ese día? Lo que sentiste, lo que pensaste de mí, lo que comimos, lo que te dio risa… Escríbemelo aquí o mándame un audio contándomelo 🎙️'},
  3:{t:'cupon',title:'Un vale para ti',what:'Vale por un abrazo de 10 minutos, sin soltarte',note:'Canjéalo cuando quieras. No caduca.'},
  4:{t:'quiz',title:'Trivia de nosotros',img:F('primera-cita-2'),qs:[
   ['¿Qué postre había en la mesa en nuestra primera cita?',['Cheesecake','Tiramisú','Brownie con helado'],1,'¡Tiramisú! Y desde ese día es mi postre favorito, por ti.'],
@@ -634,6 +634,10 @@ function favBody(d,c){const f=mine('adv-fav');let h=`<p class="txt" style="margi
 function writeBody(d,c){const w=mine('adv-carta');let h=`<div class="letter">${esc(c.note)}</div>`;
  if(w&&w.done)return h+`<h1 style="font-size:24px;margin:20px 0 8px">Tu carta para Andy 💌</h1><div class="letter" style="background:#fff7fb">${esc(w.text)}</div><a class="btn full" style="margin-top:12px" target="_blank" rel="noopener" href="${wa('💌 Carta para mi Andy:\n\n'+w.text)}">💬 Mandársela a Andy por WhatsApp</a><button class="btn ghost full" data-wre="1" type="button" style="margin-top:8px">Editar mi carta</button>`;
  return h+`<p class="txt" style="font-weight:800">¿No sabes por dónde empezar? Algunas ideas:</p><ul class="txt" style="margin-top:4px">${c.ideas.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><textarea id="cartaTa" class="ta" rows="9" placeholder="Mi Andy:\n…">${esc((w&&w.text)||'')}</textarea><button class="btn full" data-wok="1" type="button">Guardar mi carta 💌</button>`}
+function askBody(d,c){const k='adv-rec'+d,w=mine(k);let h=`<div class="coupon" style="margin-top:18px"><small>TU TURNO 💭</small><div style="font-weight:700;margin-top:6px">${esc(c.ask)}</div></div>`;
+ const audio=`<a class="btn ghost full" style="margin-top:8px" target="_blank" rel="noopener" href="${wa('🎙️ Andy, te mando un audio contándote lo que recuerdo de ese día 💗')}">🎙️ Prefiero mandarte un audio por WhatsApp</a>`;
+ if(w&&w.done)return h+`<div class="letter" style="margin-top:12px;background:#fff7fb">${esc(w.text)}</div><a class="btn full" style="margin-top:12px" target="_blank" rel="noopener" href="${wa('💭 Lo que recuerdo de ese día:\n\n'+w.text)}">💬 Mandárselo a Andy por WhatsApp</a>${audio}<button class="btn ghost full" data-askre="${d}" type="button" style="margin-top:8px">Editar lo que escribí</button>`;
+ return h+`<textarea id="askTa" data-d="${d}" class="ta" rows="6" placeholder="Me acuerdo que…">${esc((w&&w.text)||'')}</textarea><button class="btn full" data-askok="${d}" type="button">Guardar mi recuerdo 💗</button>${audio}`}
 /* ===== día 7: reto canción ===== */
 function retoBody(d,c){return `<div class="coupon"><small>RETO DEL DÍA</small><div class="what">${esc(c.what)}</div><div>${esc(c.note)}</div></div>
  <div class="reto"><div class="rclock" id="rclock">1:00</div><button class="btn full" id="rgo" type="button">🎤 ¡Empezar el minuto!</button><button class="btn ghost full" id="ridea" type="button" style="margin-top:8px">🎲 Dame una idea de canción</button><p class="txt" id="ridt" style="text-align:center;font-weight:800"></p></div>`}
@@ -648,7 +652,7 @@ function body(d){
   <div class="vs"><div><b>9</b>meses</div><div><b>${days}</b>días</div><div><b>∞</b>te amo</div></div><div class="letter">${esc(c.text)}</div>${coupon(d,c)}
   <h1 style="color:#fff;font-size:24px;margin:22px 0 8px;text-align:center">Nuestros momentos</h1>${gallery(c.imgs,'♥')}`}
  let h=`<h1 id="mt">${esc(c.title)}</h1>`;
- if(c.t==='foto')h+=gallery(pics,c.cap)+txt(c);
+ if(c.t==='foto')h+=gallery(pics,c.cap)+txt(c)+(c.ask?askBody(d,c):'');
  if(c.t==='ramo')h+=`<div class="ramo" aria-label="Ramo de flores">${[['🌿',-62,128,-25],['🌿',62,128,25],['🌿',0,150,0],['🌹',-70,70],['🌷',-35,40],['🌹',0,20],['🌸',35,40],['🌹',70,70],['🌺',-50,95],['💐',0,80],['🌹',50,95],['🌼',-20,62],['🌷',22,62],['🌸',-88,105],['🌷',88,105]].map(([f,x,y,r],i)=>`<span style="--i:${i};left:calc(50% + ${x}px);top:${y}px;--r:${r||0}deg">${f}</span>`).join('')}<b>🎀</b></div><div class="letter">${esc(c.text)}</div>${c.prizes?'<h1 style="font-size:26px;margin:22px 0 4px">🌸 Y ahora… ¡rasca tu ramo!</h1>'+rascaBody(d,c):coupon(d,c)}`;
  if(c.t==='carta')h+=`<div class="letter">${esc(c.text)}</div>`+(c.what?`<div style="margin-top:16px">${coupon(d,c)}</div>`:'')+(pics.length?`<div style="margin-top:16px">${gallery(pics,c.cap||'')}</div>`:'');
  if(c.t==='cupon')h+=coupon(d,c);
@@ -1083,9 +1087,9 @@ function enter(fromClick){$('#gate').style.display='none';$('#app').style.displa
 $('#gform').addEventListener('submit',e=>{e.preventDefault();const v=$('#code').value.toUpperCase().replace(/[^A-ZÑ]/g,'');
  if(v===CODE){store.set('adv-in',true);enter(true)}else{$('#gerr').textContent='Casi, mi amor… ¿cómo te digo siempre? Intenta otra vez.';const f=$('#gform');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}});
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.door');if(b)openDoor(+b.dataset.d)});
-$('#resetBtn').onclick=()=>{opened=[];used=[];['adv-opened','adv-used','adv-r8','adv-r9','adv-r13','adv-fav','adv-carta'].forEach(store.del);render();toast('Puertas reiniciadas')};
+$('#resetBtn').onclick=()=>{opened=[];used=[];['adv-opened','adv-used','adv-r8','adv-r9','adv-r13','adv-fav','adv-carta','adv-rec2'].forEach(store.del);render();toast('Puertas reiniciadas')};
 $('#mx').addEventListener('click',()=>$('#dlg').close());
-$('#dlg').addEventListener('input',e=>{if(e.target.id==='cartaTa')mine('adv-carta',{text:e.target.value,done:false});if(e.target.id==='favwhy'){const f=mine('adv-fav');if(f)mine('adv-fav',{i:f.i,why:e.target.value,done:false})}});
+$('#dlg').addEventListener('input',e=>{if(e.target.id==='askTa')mine('adv-rec'+e.target.dataset.d,{text:e.target.value,done:false});if(e.target.id==='cartaTa')mine('adv-carta',{text:e.target.value,done:false});if(e.target.id==='favwhy'){const f=mine('adv-fav');if(f)mine('adv-fav',{i:f.i,why:e.target.value,done:false})}});
 $('#dlg').addEventListener('close',()=>{clearInterval(rT);retoGo.on=false});
 $('#dlg').addEventListener('click',e=>{
  if(e.target.id==='dlg'){$('#dlg').close();return}
@@ -1098,6 +1102,8 @@ $('#dlg').addEventListener('click',e=>{
  if(e.target.closest('[data-favre]')){const f=mine('adv-fav');mine('adv-fav',{i:f.i,why:f.why,done:false});$('#mbody').innerHTML=body(5);return}
  if(e.target.closest('[data-wok]')){const t=$('#cartaTa').value.trim();if(t.length<5){toast('Escríbeme algo más, porfis 🥺');$('#cartaTa').focus();return}mine('adv-carta',{text:t,done:true});$('#mbody').innerHTML=body(11);confetti(180);toast('¡Qué bonita! Ahora mándasela a Andy 💌');return}
  if(e.target.closest('[data-wre]')){const w=mine('adv-carta');mine('adv-carta',{text:w.text,done:false});$('#mbody').innerHTML=body(11);return}
+ const ak=e.target.closest('[data-askok]');if(ak){const d=+ak.dataset.askok,t=$('#askTa').value.trim();if(t.length<3){toast('Cuéntame algo, porfis 🥺');$('#askTa').focus();return}mine('adv-rec'+d,{text:t,done:true});const y=$('#mbody').scrollTop;$('#mbody').innerHTML=body(d);$('#mbody').scrollTop=y;confetti(160);toast('¡Guardado! Ahora mándaselo a Andy 💌');return}
+ const ar=e.target.closest('[data-askre]');if(ar){const d=+ar.dataset.askre,w=mine('adv-rec'+d);mine('adv-rec'+d,{text:w.text,done:false});const y=$('#mbody').scrollTop;$('#mbody').innerHTML=body(d);$('#mbody').scrollTop=y;return}
  if(e.target.closest('#rgo')){retoGo();return}
  if(e.target.closest('#ridea')){const t=rand(TRACKS);$('#ridt').textContent=`🎶 «${t.t}» · ${t.a}`;return}
  const u=e.target.closest('[data-use]');if(u){const d=+u.dataset.use;used.push(d);save();$('#mbody').innerHTML=body(d);burst();toast('¡Canjeado! Enséñale esta pantalla a Andy ♥');return}
