@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- version 2026-12-12c -->
+<!-- version 2026-12-13 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calendario de Adviento de Hellen</title>
@@ -266,6 +266,13 @@ dialog.pop .mbody>*:nth-child(2){animation-delay:.12s}dialog.pop .mbody>*:nth-ch
 .coupon .what{font-family:Fraunces,serif;font-weight:900;font-size:clamp(22px,4.6vw,28px);line-height:1.15;margin:6px 0;color:#5a0d4f}
 .coupon small{font-weight:900;color:var(--hot)}
 .coupon.used{opacity:.6}
+.r13{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.r13c{aspect-ratio:3/4;border:0;border-radius:14px;background:linear-gradient(135deg,#ffd27a,#ff7eb6 55%,#b78cff);color:#fff;font:900 30px Fraunces,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 8px 16px -8px #000a;padding:4px;text-align:center}
+.r13c small{font:800 10px/1.2 Nunito,sans-serif}
+button.r13c{animation:pulse2 1.6s ease-in-out infinite}button.r13c:nth-child(2){animation-delay:.2s}button.r13c:nth-child(3){animation-delay:.4s}button.r13c:nth-child(4){animation-delay:.6s}button.r13c:nth-child(5){animation-delay:.8s}
+@keyframes pulse2{50%{transform:translateY(-6px) rotate(-2deg)}}
+.r13c.pick{outline:4px solid var(--hot);outline-offset:2px}.r13c.off{filter:grayscale(.7);opacity:.6}
+.r13s{margin:6px auto 0}
 .stamp{display:inline-block;margin-top:8px;padding:4px 12px;border:3px solid var(--hot);color:var(--hot);font-weight:900;transform:rotate(-6deg);border-radius:8px}
 .opts{display:grid;gap:10px;margin-top:12px}
 .opt{min-height:50px;border-radius:16px;border:2px solid #f3b3d2;background:#fff;color:var(--dk);font-weight:800;text-align:left;padding:10px 16px}
@@ -508,6 +515,8 @@ const STORY = [
 const REASONS = ['Tu risa cuando algo te da mucha gracia','Cómo me cuidas sin que te lo pida','Que eres brillante y ni te das cuenta','Tus ojos cuando estás feliz','Que contigo todo es más bonito','Tu pelo rizado, que es mi favorito','Que le pones mayonesa a todo y eres feliz','Lo valiente que eres','Que me escuchas de verdad','Que me haces querer ser mejor','Cómo te emocionas con tus proyectos','Que ganaste el Hackathon y seguiste siendo humilde','Tus abrazos, que me arreglan el día','Tus mensajes de buenos días','Cómo te ves cuando te concentras','Que me aguantas cuando estoy cansado','Tu forma de mirarme','Que eres mi mejor amiga','Que contigo puedo ser yo mismo','Que cada 19 me vuelves a elegir','Que tu sonrisa se contagia','Lo bonito que hablas de tu familia','Que soñamos en grande juntos','Tus caritas cuando te tomo fotos','Que me haces reír aunque esté de mal humor','Que eres terca y eso también me encanta','Que nunca te rindes','Que eres mi lugar seguro','Que me enseñas cosas nuevas cada día','Gracias a ti me impulsé a ser una mejor persona','Estuviste en mis malos momentos y me hiciste surgir a la persona que soy ahora','Eres muy linda persona conmigo','Eres molestosa, eres odiosa, eres berrinchosa, eres renegona y eres bien jodida… pero te amo tal y como eres','Porque eres mi chinchín bonita, preciosa, hermosa: mi diosa','Lo valiente que fuiste en el hospital, sonriendo siempre','Cómo luchas cada día en tu recuperación','Simplemente porque eres tú, Hellen'];
 const OWES = ['Le debes a Andy su Free Tea 🧋','Le debes a Andy un helado 🍦','Le debes a Andy una gaseosa bien heladita 🥤','Le debes a Andy un maní Karinto 🥜','Le debes a Andy una ronda de besos 💋','Le debes a Andy un abrazo de 5 minutos','Le debes a Andy una salchipapa (con mayonesa, obvio)','Le debes a Andy elegir la próxima película 🎬','Le debes a Andy 10 besos seguidos','Le debes a Andy un paquete de galletas Margarita 🍪'];
 const PRIZES = ['Vale por un beso 💋','Vale por un abrazo de oso','Vale por una salchipapa con toda la mayonesa','Vale por un helado (del sabor que quieras)','Vale por un paquete de galletas Margarita 🍪','Vale por un helado + galletas Margarita','Vale por un ramo de flores 🌹','Vale por una cita sorpresa','Vale por una canción dedicada','Vale por 10 besos seguidos','Vale por un día sin quejarme','Vale por elegir la película','Vale por un masaje de 15 minutos'];
+/* premios del día 13: peso = probabilidad (los vales de plata casi nunca salen 😅) */
+const R13 = [['🎬','Vale por una película con canchita',333,'Peli + canchita'],['🍦','Vale por un helado',333,'Helado'],['🍪','Vale por 2 paquetes de galletas Margarita',328,'2 Margaritas'],['💵','Vale por 10 soles',5,'S/ 10'],['💰','Vale por 20 soles',1,'S/ 20']];
 const ORDER = [7,19,2,14,23,11,4,17,9,25,1,13,21,6,16,3,24,10,18,8,12,22,5,15,20];
 const DAYS = {
  1:{t:'carta',title:'Empieza la cuenta regresiva',text:'Mi Hellen (con doble L, como debe ser), mi chinchín bonita:\nDurante 25 días vas a abrir una sorpresa cada medianoche. Y además arriba tienes nuestra historia, fotos, canciones y juegos. Todo es tuyo.\n— Andy'},
@@ -522,7 +531,7 @@ const DAYS = {
  10:{t:'cupon',title:'Vale de antojito',what:'Vale por una salchipapa con TODA la mayonesa que quieras',note:'Porque sé que la mayonesa es tu crema favorita.'},
  11:{t:'carta',title:'Lo que no te digo seguido',text:'Mi chinchín preciosa:\nGracias por elegirme cada día. Gracias a ti me impulsé a ser una mejor persona. Estuviste en mis malos momentos y me hiciste surgir a la persona que soy ahora.\nEres molestosa, odiosa, berrinchosa, renegona y bien jodida… y aun así (o justo por eso) te amo tal y como eres.\nY cuando te tocó a ti pasar lo más difícil, me enseñaste lo que es ser valiente. Te admiro muchísimo.'},
  12:{t:'carta',title:'Te he hecho una carta para ti',what:'Vale por una salida conmigo a la frutería: jugos, panes y todo lo que se te antoje 🍓🥤🥐',note:'Yo invito. Canjéalo hoy mismo, mi chinchín.',imgs:[F('bcp-trofeo'),F('innovathon'),F('proximo-paso')],cap:'Todo esto lo logré contigo',text:'Mi chinchín bonita:\nHoy no te escondí una foto ni un juego. Hoy te hice una carta de verdad, de papel, escrita con mi mano. Pídemela, que es tuya. 💌\nY aquí te dejo un pedacito de lo que siento:\nTodo lo que logré este año lleva tu nombre. Contigo ganamos el primer lugar en el Hackathon BCP con TUPAY y el primer lugar en el Innovathon ULima x Tether. Contigo me animé a ir a hackatones y eventos de innovación que antes ni me imaginaba.\nTú me empujaste cuando quería rendirme, me escuchaste en mis malos días y celebraste mis logros como si fueran tuyos. Y lo son, porque sin ti no habrían pasado. Gracias a ti soy más constante, más valiente y mejor persona.\nGracias por hacerme lograr cosas que yo solo no habría logrado. Te amo, Hellen.\n— Tu Andy'},
- 13:{t:'cupon',title:'Vale de película',what:'Vale por una noche de películas: tú eliges, yo no me quejo',note:'Canchita incluida.'},
+ 13:{t:'rasca',title:'Rasca y gana: elige solo UNA',note:'Hay 5 tarjetas y cada una esconde un premio distinto… pero solo puedes rascar una. Elige con el corazón, mi chinchín.'},
  14:{t:'foto',title:'Tú y yo',imgs:[F('juntos-parque'),F('juntos-agosto'),F('bus')],cap:'Mi lugar favorito: a tu lado, mi chinchín'},
  15:{t:'pregunta',title:'Trivia de nosotros',q:'¿Qué día del mes cumplimos meses?',opts:['El 9','El 19','El 29'],ok:1,win:'¡El 19! Y este sábado cumplimos 9 meses, mi chinchín. Prepárate…'},
  16:{t:'pista',title:'Regalito escondido',clue:'Revisa tu mochila (o tu cartera) antes de salir hoy.'},
@@ -540,8 +549,8 @@ const DAYS = {
 };
 /* ============================================================================== */
 
-const ICON={ramo:'✿',foto:'❀',carta:'✉',cupon:'✦',pregunta:'?',pista:'★',razones:'♥',cancion:'♪',plan:'☾',aniversario:'♥'};
-const LABEL={ramo:'Flores',foto:'Foto',carta:'Carta',cupon:'Cupón',pregunta:'Pregunta',pista:'Pista',razones:'Lista',cancion:'Canción',plan:'Plan',aniversario:'¡Aniversario!'};
+const ICON={rasca:'✦',ramo:'✿',foto:'❀',carta:'✉',cupon:'✦',pregunta:'?',pista:'★',razones:'♥',cancion:'♪',plan:'☾',aniversario:'♥'};
+const LABEL={rasca:'Rasca y gana',ramo:'Flores',foto:'Foto',carta:'Carta',cupon:'Cupón',pregunta:'Pregunta',pista:'Pista',razones:'Lista',cancion:'Canción',plan:'Plan',aniversario:'¡Aniversario!'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -582,6 +591,21 @@ function tick(){
 const fig=(src,cap)=>`<figure class="photo"><img src="${esc(src)}" alt="" loading="lazy"><figcaption>${esc(cap||'')}</figcaption></figure>`;
 const gallery=(list,cap)=>list.length===1?fig(list[0],cap):`<div class="gal" id="gal">${list.map(s=>fig(s,cap)).join('')}</div><div class="galnav"><button data-g="-1" aria-label="Anterior">‹</button><button data-g="1" aria-label="Siguiente">›</button></div>`;
 const txt=c=>c.text?`<p class="txt">${esc(c.text)}</p>`:'';
+let r13mem={};const r13get=()=>preview?r13mem:store.get('adv-r13',{}),r13set=v=>{if(preview)r13mem=v;else store.set('adv-r13',v)};
+function r13pick(){const tot=R13.reduce((a,p)=>a+p[2],0);let x=Math.random()*tot;for(let i=0;i<R13.length;i++){x-=R13[i][2];if(x<0)return i}return 0}
+function rascaBody(d,c){const st=r13get();let h=`<p class="txt" style="margin-top:0">${esc(c.note)}</p>`;
+ if(st.pick==null)return h+`<div class="r13">${[0,1,2,3,4].map(i=>`<button class="r13c" data-r13="${i}" type="button">?<small>Tarjeta ${i+1}</small></button>`).join('')}</div><p class="txt" style="text-align:center;font-weight:800">Toca la tarjeta que quieras rascar 💗</p>`;
+ const others=R13.map((_,i)=>i).filter(i=>i!==st.prize).sort((a,b)=>a-b);let k=0;
+ h+=`<div class="r13">${[0,1,2,3,4].map(i=>{if(i===st.pick)return`<div class="r13c pick">${st.done?R13[st.prize][0]:'★'}<small>Tu tarjeta</small></div>`;const o=others[k++];return`<div class="r13c off">${st.done?R13[o][0]:'?'}<small>${st.done?esc(R13[o][3]):'Tarjeta '+(i+1)}</small></div>`}).join('')}</div>`;
+ if(!st.done)return h+`<div class="scr r13s" id="r13s"><div class="prize"><div><small style="font-weight:900;color:var(--hot)">TU PREMIO</small><br><b>${R13[st.prize][0]} ${esc(R13[st.prize][1])}</b></div></div><canvas id="r13cv"></canvas></div><p class="txt" style="text-align:center">Raspa con el dedo para descubrir tu premio ✨</p>`;
+ return h+`<p class="txt" style="text-align:center">Arriba ves lo que escondían las otras tarjetas 👀</p>`+coupon(d,{what:R13[st.prize][0]+' '+R13[st.prize][1],note:st.prize>=3?'¡NO PUEDE SER! Salió el premio más difícil del mundo 😱💸':'Canjéalo cuando quieras con Andy 💗'})}
+function r13Scratch(){const cv=$('#r13cv');if(!cv)return;const x=cv.getContext('2d'),r=cv.getBoundingClientRect();cv.width=Math.max(1,r.width);cv.height=Math.max(1,r.height);
+ const gr=x.createLinearGradient(0,0,cv.width,cv.height);gr.addColorStop(0,'#ffd27a');gr.addColorStop(.5,'#ff7eb6');gr.addColorStop(1,'#b78cff');x.fillStyle=gr;x.fillRect(0,0,cv.width,cv.height);
+ x.fillStyle='#ffffffcc';x.font='900 22px Nunito,sans-serif';x.textAlign='center';x.fillText('Raspa aquí ♥',cv.width/2,cv.height/2+8);x.globalCompositeOperation='destination-out';let dn=false,fin=false;
+ let lp=null;const sc=e=>{if(!dn||fin)return;const b=cv.getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top;x.lineWidth=48;x.lineCap='round';x.beginPath();x.moveTo(lp?lp[0]:px,lp?lp[1]:py);x.lineTo(px,py);x.stroke();lp=[px,py]};
+ cv.addEventListener('pointerdown',e=>{dn=true;lp=null;cv.setPointerCapture(e.pointerId);sc(e)});cv.addEventListener('pointermove',sc);
+ cv.addEventListener('pointerup',()=>{dn=false;if(fin)return;const p=x.getImageData(0,0,cv.width,cv.height).data;let cl=0;for(let i=3;i<p.length;i+=64)if(p[i]===0)cl++;
+  if(cl/(p.length/64)>.5){fin=true;const st=r13get();st.done=true;r13set(st);$('#mbody').innerHTML=body(13);confetti(st.prize>=3?320:180);burst(40);toast(st.prize>=3?'😱 ¡¿PLATA?! Andy se desmaya…':'¡Ganaste! '+R13[st.prize][1]+' 💗')}})}
 function coupon(d,c){const u=used.includes(d);return `<div class="coupon ${u?'used':''}"><small>VALE CANJEABLE · DÍA ${d}</small><div class="what">${esc(c.what)}</div><div>${esc(c.note||'')}</div>${u?'<div class="stamp">CANJEADO</div>':''}</div>${u?'':`<button class="btn full" data-use="${d}">Canjear ahora</button>`}`}
 function body(d){
  const c=DAYS[d],pics=c.imgs||(c.img?[c.img]:[]);
@@ -598,6 +622,7 @@ function body(d){
  if(c.t==='pista')h+=(pics.length?gallery(pics,'Feliz Navidad'):'')+`<div class="letter" style="margin-top:14px">${esc(c.clue)}</div>`;
  if(c.t==='razones')h+=`<ol class="letter" style="padding-left:48px">${c.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
  if(c.t==='cancion')h+=`<div class="coupon"><div style="font-size:44px;color:var(--hot)">♪</div><div class="what">${esc(c.song)}</div><div>${esc(c.why)}</div></div>${TRACKS.filter(t=>t.rom).map(t=>{const i=TRACKS.indexOf(t);return`<button class="btn full" data-track="${i}">▶ ${esc(t.t)} · ${esc(t.a)}</button>`}).join('')}<p class="txt" style="text-align:center">Y muchas más en la pestaña 🎵 Música ♥</p>`;
+ if(c.t==='rasca')h+=rascaBody(d,c);
  if(c.t==='plan')h+=`<div class="coupon"><small>PLAN SORPRESA</small><div class="what">${esc(c.what)}</div></div>`;
  return h;
 }
@@ -619,7 +644,7 @@ const RIB=['¡Sorpresa, mi chinchín! 🎀','Para ti, mi chinchín bonita 💗',
 function show(d){const c=DAYS[d],dl=$('#dlg');dl.classList.toggle('anniv',c.t==='aniversario');$('#mday').textContent=`DÍA ${d} · ${LABEL[c.t].toUpperCase()}`;
  const song=playing?`<div class="nowsong"><i>💿</i> Sonando: ${esc(TRACKS[cur].t)} · ${esc(TRACKS[cur].a)}</div>`:'';
  $('#mbody').innerHTML=`<div class="ribbon">🎁 Día ${d} · ${esc(RIB[d%RIB.length])}</div>`+song+body(d);$('#mbody').scrollTop=0;dl.classList.remove('pop');void dl.offsetWidth;dl.classList.add('pop');dl.showModal();
- confetti(c.t==='aniversario'?260:170);if(c.t==='aniversario')petals(160)}
+ confetti(c.t==='aniversario'?260:170);if(c.t==='aniversario')petals(160);if(c.t==='rasca')requestAnimationFrame(r13Scratch)}
 function openDoor(d){const b=document.querySelector(`[data-d="${d}"]`);
  if(!isOpen(d)){toast(`Aún no, amor. El día ${d} se abre en ${fmt(unlockAt(d)-Date.now())}`);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return}
  if(!opened.includes(d)){opened.push(d);save();const th=thumb(DAYS[d]);if(th)b.querySelector('.inside').style.backgroundImage=`linear-gradient(#0003,#0006),url(${th})`;b.classList.add('open');b.classList.remove('today');doorSong(d);setTimeout(()=>show(d),700);return}
@@ -1020,10 +1045,11 @@ function enter(fromClick){$('#gate').style.display='none';$('#app').style.displa
 $('#gform').addEventListener('submit',e=>{e.preventDefault();const v=$('#code').value.toUpperCase().replace(/[^A-ZÑ]/g,'');
  if(v===CODE){store.set('adv-in',true);enter(true)}else{$('#gerr').textContent='Casi, mi amor… ¿cómo te digo siempre? Intenta otra vez.';const f=$('#gform');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}});
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.door');if(b)openDoor(+b.dataset.d)});
-$('#resetBtn').onclick=()=>{opened=[];used=[];['adv-opened','adv-used'].forEach(store.del);render();toast('Puertas reiniciadas')};
+$('#resetBtn').onclick=()=>{opened=[];used=[];['adv-opened','adv-used','adv-r13'].forEach(store.del);render();toast('Puertas reiniciadas')};
 $('#mx').addEventListener('click',()=>$('#dlg').close());
 $('#dlg').addEventListener('click',e=>{
  if(e.target.id==='dlg'){$('#dlg').close();return}
+ const rc=e.target.closest('[data-r13]');if(rc){if(r13get().pick!=null)return;r13set({pick:+rc.dataset.r13,prize:r13pick(),done:false});$('#mbody').innerHTML=body(13);requestAnimationFrame(r13Scratch);return}
  const u=e.target.closest('[data-use]');if(u){const d=+u.dataset.use;used.push(d);save();$('#mbody').innerHTML=body(d);burst();toast('¡Canjeado! Enséñale esta pantalla a Andy ♥');return}
  const o=e.target.closest('.opt');if(o){const c=DAYS[+o.dataset.day];if(+o.dataset.o===c.ok){o.classList.add('yes');$('#rv').classList.add('on');burst()}else{o.classList.remove('no');void o.offsetWidth;o.classList.add('no');toast('Casi… intenta otra vez')}return}
  const gb=e.target.closest('[data-g]');if(gb){const gl=$('#gal');gl.scrollBy({left:gb.dataset.g*gl.clientWidth*.88,behavior:still?'auto':'smooth'})}});
