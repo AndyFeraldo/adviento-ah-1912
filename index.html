@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- version 2026-12-12b -->
+<!-- version 2026-12-12c -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calendario de Adviento de Hellen</title>
@@ -521,7 +521,7 @@ const DAYS = {
  9:{t:'ramo',title:'Un ramo que nunca se marchita',text:'Mi chinchín bonita:\nSé cuántas veces me has pedido flores. Las de verdad se marchitan en unos días, así que hoy te hice este ramito con mis propias manos (y mi código). Este no se seca nunca: cada vez que lo abras va a volver a florecer, igual que tú, que cada día te pones más fuerte y más linda.\n— Tu Andy',what:'Vale por un ramo de flores de verdad',note:'Canjéalo cuando quieras. Prometido.'},
  10:{t:'cupon',title:'Vale de antojito',what:'Vale por una salchipapa con TODA la mayonesa que quieras',note:'Porque sé que la mayonesa es tu crema favorita.'},
  11:{t:'carta',title:'Lo que no te digo seguido',text:'Mi chinchín preciosa:\nGracias por elegirme cada día. Gracias a ti me impulsé a ser una mejor persona. Estuviste en mis malos momentos y me hiciste surgir a la persona que soy ahora.\nEres molestosa, odiosa, berrinchosa, renegona y bien jodida… y aun así (o justo por eso) te amo tal y como eres.\nY cuando te tocó a ti pasar lo más difícil, me enseñaste lo que es ser valiente. Te admiro muchísimo.'},
- 12:{t:'carta',title:'Te he hecho una carta para ti',imgs:[F('bcp-trofeo'),F('innovathon'),F('proximo-paso')],cap:'Todo esto lo logré contigo',text:'Mi chinchín bonita:\nHoy no te escondí una foto ni un juego. Hoy te hice una carta de verdad, de papel, escrita con mi mano. Pídemela, que es tuya. 💌\nY aquí te dejo un pedacito de lo que siento:\nTodo lo que logré este año lleva tu nombre. Contigo ganamos el primer lugar en el Hackathon BCP con TUPAY y el primer lugar en el Innovathon ULima x Tether. Contigo me animé a ir a hackatones y eventos de innovación que antes ni me imaginaba.\nTú me empujaste cuando quería rendirme, me escuchaste en mis malos días y celebraste mis logros como si fueran tuyos. Y lo son, porque sin ti no habrían pasado. Gracias a ti soy más constante, más valiente y mejor persona.\nGracias por hacerme lograr cosas que yo solo no habría logrado. Te amo, Hellen.\n— Tu Andy'},
+ 12:{t:'carta',title:'Te he hecho una carta para ti',what:'Vale por una salida conmigo a la frutería: jugos, panes y todo lo que se te antoje 🍓🥤🥐',note:'Yo invito. Canjéalo hoy mismo, mi chinchín.',imgs:[F('bcp-trofeo'),F('innovathon'),F('proximo-paso')],cap:'Todo esto lo logré contigo',text:'Mi chinchín bonita:\nHoy no te escondí una foto ni un juego. Hoy te hice una carta de verdad, de papel, escrita con mi mano. Pídemela, que es tuya. 💌\nY aquí te dejo un pedacito de lo que siento:\nTodo lo que logré este año lleva tu nombre. Contigo ganamos el primer lugar en el Hackathon BCP con TUPAY y el primer lugar en el Innovathon ULima x Tether. Contigo me animé a ir a hackatones y eventos de innovación que antes ni me imaginaba.\nTú me empujaste cuando quería rendirme, me escuchaste en mis malos días y celebraste mis logros como si fueran tuyos. Y lo son, porque sin ti no habrían pasado. Gracias a ti soy más constante, más valiente y mejor persona.\nGracias por hacerme lograr cosas que yo solo no habría logrado. Te amo, Hellen.\n— Tu Andy'},
  13:{t:'cupon',title:'Vale de película',what:'Vale por una noche de películas: tú eliges, yo no me quejo',note:'Canchita incluida.'},
  14:{t:'foto',title:'Tú y yo',imgs:[F('juntos-parque'),F('juntos-agosto'),F('bus')],cap:'Mi lugar favorito: a tu lado, mi chinchín'},
  15:{t:'pregunta',title:'Trivia de nosotros',q:'¿Qué día del mes cumplimos meses?',opts:['El 9','El 19','El 29'],ok:1,win:'¡El 19! Y este sábado cumplimos 9 meses, mi chinchín. Prepárate…'},
@@ -592,7 +592,7 @@ function body(d){
  let h=`<h1 id="mt">${esc(c.title)}</h1>`;
  if(c.t==='foto')h+=gallery(pics,c.cap)+txt(c);
  if(c.t==='ramo')h+=`<div class="ramo" aria-label="Ramo de flores">${[['🌿',-62,128,-25],['🌿',62,128,25],['🌿',0,150,0],['🌹',-70,70],['🌷',-35,40],['🌹',0,20],['🌸',35,40],['🌹',70,70],['🌺',-50,95],['💐',0,80],['🌹',50,95],['🌼',-20,62],['🌷',22,62],['🌸',-88,105],['🌷',88,105]].map(([f,x,y,r],i)=>`<span style="--i:${i};left:calc(50% + ${x}px);top:${y}px;--r:${r||0}deg">${f}</span>`).join('')}<b>🎀</b></div><div class="letter">${esc(c.text)}</div>${coupon(d,c)}`;
- if(c.t==='carta')h+=`<div class="letter">${esc(c.text)}</div>`+(pics.length?`<div style="margin-top:16px">${gallery(pics,c.cap||'')}</div>`:'');
+ if(c.t==='carta')h+=`<div class="letter">${esc(c.text)}</div>`+(c.what?`<div style="margin-top:16px">${coupon(d,c)}</div>`:'')+(pics.length?`<div style="margin-top:16px">${gallery(pics,c.cap||'')}</div>`:'');
  if(c.t==='cupon')h+=coupon(d,c);
  if(c.t==='pregunta')h+=(pics.length?gallery(pics,''):'')+`<p style="margin:14px 0 0;font-weight:800">${esc(c.q)}</p><div class="opts">${c.opts.map((o,i)=>`<button class="opt" data-o="${i}" data-day="${d}">${esc(o)}</button>`).join('')}</div><div class="reveal" id="rv">${esc(c.win)}</div>`;
  if(c.t==='pista')h+=(pics.length?gallery(pics,'Feliz Navidad'):'')+`<div class="letter" style="margin-top:14px">${esc(c.clue)}</div>`;
